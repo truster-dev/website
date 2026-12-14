@@ -40,11 +40,11 @@ jobs:
       - name: Install Dart Sass
         run: sudo snap install dart-sass
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v4.4.0
         with:
           submodules: recursive
       - name: Checkout Truster docs
-        uses: actions/checkout@v4
+        uses: actions/checkout@v4.4.0
         with:
           repository: truster-dev/truster
           path: truster
@@ -62,7 +62,7 @@ jobs:
           sed -i '/source: \.\.\/truster\/schema/,+1d' hugo.yaml
       - name: Setup Pages
         id: pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v5.0.0
       - name: Install Node.js dependencies
         run: "[[ -f package-lock.json || -f npm-shrinkwrap.json ]] && npm ci || true"
       - name: Build with Hugo
@@ -74,7 +74,7 @@ jobs:
             --minify \
             --baseURL "https://truster.dev/"
       - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v3.0.1
         with:
           path: ./public
 
@@ -88,4 +88,4 @@ jobs:
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v4.0.5
