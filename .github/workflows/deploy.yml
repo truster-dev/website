@@ -35,8 +35,8 @@ jobs:
     steps:
       - name: Install Hugo CLI
         run: |
-          wget -O ${{ runner.temp }}/hugo.deb https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_extended_${HUGO_VERSION}_linux-amd64.deb \
-          && sudo dpkg -i ${{ runner.temp }}/hugo.deb
+          wget -O "$RUNNER_TEMP/hugo.deb" "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_extended_${HUGO_VERSION}_linux-amd64.deb" \
+          && sudo dpkg -i "$RUNNER_TEMP/hugo.deb"
       - name: Install Dart Sass
         run: sudo snap install dart-sass
       - name: Checkout
@@ -54,9 +54,9 @@ jobs:
       - name: Copy Truster docs and schemas
         run: |
           rm -rf content/docs
-          cp -r truster/docs content/docs
+          cp -R truster/docs content/docs
           rm -rf static/schema
-          cp -r truster/schema static/schema
+          cp -R truster/schema static/schema
           # Remove the external mounts since files are now copied locally
           sed -i '/source: \.\.\/truster\/docs/,+1d' hugo.yaml
           sed -i '/source: \.\.\/truster\/schema/,+1d' hugo.yaml
